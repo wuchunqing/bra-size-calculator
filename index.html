@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bra Size Calculator — Band, Cup, Sister Sizes &amp; US/UK/EU</title>
+  <meta name="description" content="Free bra size calculator. Measure underbust &amp; bust to find band and cup size, sister sizes, and US/UK/EU/AU conversions. Includes fit tips — inspired by Calculator.net &amp; ABTF guidance.">
+  <meta name="google-site-verification" content="uz_j2c_UOuyTXyW6W87egnN8gHCyfSqm3kyY_XEx62w" />
+  <meta name="theme-color" content="#DB2777">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --primary:#DB2777;--primary-dark:#9D174D;--primary-light:#FCE7F3;
+      --accent:#F472B6;--ink:#831843;--muted:#64748B;--line:#E2E8F0;
+      --bg:#FDF2F8;--card:#fff;--radius:16px;
+      --shadow:0 8px 32px rgba(219,39,119,.08);
+      --ok:#059669;--warn:#D97706;
+    }
+    body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:#1E293B;line-height:1.65;font-size:15px}
+    .container{max-width:1080px;margin:0 auto;padding:0 20px}
+    header{background:#fff;border-bottom:1px solid var(--line);padding:16px 0;position:sticky;top:0;z-index:10}
+    .logo{font-size:20px;font-weight:800;color:var(--primary);text-decoration:none}
+    .hero{padding:40px 0 24px;text-align:center;background:linear-gradient(165deg,#FCE7F3,#FBCFE8 50%,#FDF2F8)}
+    .hero-badge{display:inline-block;background:var(--primary-light);color:var(--primary-dark);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:6px 14px;border-radius:999px;margin-bottom:12px}
+    .hero h1{font-size:clamp(26px,4vw,38px);font-weight:800;color:var(--ink);margin-bottom:8px}
+    .hero p{max-width:700px;margin:0 auto;color:var(--muted);font-size:15px}
+    .metrics{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+    .metric-pill{padding:8px 14px;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700;color:var(--ink)}
+    .metric-pill span{color:var(--primary)}
+    .layout{display:grid;grid-template-columns:1fr 280px;gap:24px;align-items:start;margin:28px 0}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px}
+    .card h2{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:4px}
+    .card .sub{font-size:13px;color:var(--muted);margin-bottom:20px}
+    .sec-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--primary-dark);margin:18px 0 10px}
+    .sec-label:first-of-type{margin-top:0}
+    .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:16px}
+    label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:5px}
+    .input,.select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:11px;font:inherit;font-size:14px;font-weight:600;background:#fff}
+    .input:focus,.select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(219,39,119,.12)}
+    .hint{font-size:12px;color:var(--muted);padding:11px 12px;background:#F8FAFC;border-radius:10px;border-left:3px solid var(--accent);margin-bottom:16px}
+    .opt-row,.unit-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .opt-btn,.unit-btn{padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:var(--muted)}
+    .opt-btn.active,.unit-btn.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary-dark)}
+    .btn-row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn-main{flex:1;min-width:140px;padding:14px 20px;background:linear-gradient(135deg,#F472B6,#DB2777);color:#fff;border:none;border-radius:11px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+    .btn-ghost{padding:14px 20px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--muted)}
+    .results{display:none;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+    .results.show{display:block}
+    .plan-preview{margin-top:24px;padding-top:22px;border-top:1px dashed var(--line)}
+    .plan-preview.hide{display:none}
+    .plan-preview h3{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:4px}
+    .plan-preview .pv-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+    .preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+    .preview-cell{background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:12px;padding:14px;text-align:center}
+    .preview-cell .k{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+    .preview-cell .v{font-size:14px;font-weight:800;color:#94A3B8}
+    .result-hero{text-align:center;color:#fff;border-radius:18px;padding:26px;margin-bottom:16px;background:linear-gradient(145deg,#F472B6,#DB2777)}
+    .result-hero .lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;opacity:.92}
+    .result-hero .val{font-size:clamp(32px,7vw,52px);font-weight:900;margin:8px 0 4px}
+    .result-hero .sub{font-size:14px;opacity:.95}
+    .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+    .result-cell{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+    .result-cell .k{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+    .result-cell .v{font-size:14px;font-weight:800;color:var(--primary-dark)}
+    .sister-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 16px}
+    .sister-pill{padding:12px 16px;background:var(--primary-light);border:1px solid #FBCFE8;border-radius:12px;font-weight:800;color:var(--primary-dark);font-size:15px}
+    .sister-pill small{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+    .compare-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+    .compare-table th,.compare-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+    .compare-table th{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--muted);background:#F8FAFC}
+    .compare-table td:last-child,.compare-table th:last-child{text-align:right;font-weight:700}
+    .compare-table tr.highlight td{background:var(--primary-light);color:var(--primary-dark)}
+    .summary-table{width:100%;border-collapse:collapse;font-size:14px}
+    .summary-table td{padding:9px 0;border-bottom:1px solid var(--line)}
+    .summary-table td:first-child{color:var(--muted);font-weight:600;width:52%}
+    .summary-table td:last-child{font-weight:700;text-align:right}
+    .steps{display:grid;gap:10px;margin:12px 0 16px}
+    .step{display:flex;gap:12px;padding:12px;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;font-size:13px;color:var(--muted)}
+    .step b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;font-size:12px;flex-shrink:0}
+    .tip-box,.note-box{margin-top:12px;padding:12px;border-radius:10px;font-size:12px;line-height:1.6}
+    .tip-box{background:var(--primary-light);border:1px solid #FBCFE8;color:var(--primary-dark)}
+    .note-box{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E}
+    .sidebar{display:flex;flex-direction:column;gap:14px}
+    .sidebar-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+    .sidebar-card h3{font-size:14px;font-weight:800;margin-bottom:10px}
+    .ref-table{width:100%;font-size:12px;border-collapse:collapse}
+    .ref-table td{padding:6px 0;border-bottom:1px dashed var(--line)}
+    .ref-table td:last-child{text-align:right;font-weight:700}
+    .sidebar-list{list-style:none;font-size:12px;color:var(--muted);line-height:1.9}
+    .guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+    .guide-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+    .guide-card h2{font-size:16px;font-weight:800;margin-bottom:8px}
+    .guide-card p,.guide-card li{font-size:14px;color:var(--muted)}
+    .guide-card ul{padding-left:18px;margin-top:6px}
+    details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+    details[open]{border-color:var(--primary)}
+    summary{padding:13px 16px;font-weight:700;cursor:pointer;list-style:none;font-size:14px}
+    summary::-webkit-details-marker{display:none}
+    details p{padding:0 16px 14px;font-size:13px;color:var(--muted);line-height:1.65}
+    footer{text-align:center;padding:24px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);background:#fff;margin-top:20px}
+    .ad-top,.ad-sidebar,.ad-bottom,.ad-mid{display:flex;justify-content:center;align-items:center;margin:16px auto;overflow:hidden;min-height:50px}
+    .ad-top{width:100%;max-width:728px;min-height:90px}
+    .ad-mid{width:100%;max-width:728px;min-height:90px;margin:8px auto 24px}
+    .ad-sidebar{width:100%;max-width:300px;min-height:250px;border-radius:var(--radius)}
+    .ad-bottom{width:100%;max-width:320px;min-height:50px}
+    .sec-title{font-size:18px;font-weight:800;margin-bottom:12px;color:var(--ink)}
+    .met-only,.imp-only{display:none}
+    body.unit-met .met-only{display:block}
+    body.unit-imp .imp-only{display:block}
+    @media(max-width:860px){
+      .layout,.form-grid,.result-grid,.guide-grid,.preview-grid{grid-template-columns:1fr}
+    }
+      .more-tools{margin:28px 0 8px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px}
+    .more-tools h2{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:12px}
+    .more-tools .links{display:flex;flex-wrap:wrap;gap:8px}
+    .more-tools a{font-size:12px;font-weight:700;color:var(--primary-dark);text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff}
+    .more-tools a:hover{border-color:var(--primary);background:var(--primary-light)}
+    .home-link{font-size:12px;font-weight:700;color:var(--muted);margin-left:10px;text-decoration:none}
+    .home-link:hover{color:var(--primary)}
+  </style>
+</head>
+<body class="unit-imp">
+
+<header>
+  <div class="container"><a href="../" class="logo">Bra Size Calculator</a></div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <span class="hero-badge">Band · Cup · Sister sizes · Conversions</span>
+    <h1>Bra Size Calculator</h1>
+    <p>Find your starting bra size from underbust &amp; bust measurements. Get US, UK, EU &amp; AU labels, sister sizes and fit tips — inspired by Calculator.net, Omni Calculator &amp; modern fitting guides.</p>
+    <div class="metrics">
+      <div class="metric-pill"><span>2 measures</span> underbust + bust</div>
+      <div class="metric-pill"><span>Sister sizes</span> same cup volume</div>
+      <div class="metric-pill"><span>US · UK · EU</span> labels</div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="ad-top">
+    <script>atOptions={'key':'b31a21d357a574f5abfe948e08497cc3','format':'iframe','height':90,'width':728,'params':{}};</script>
+    <script src="https://www.highperformanceformat.com/b31a21d357a574f5abfe948e08497cc3/invoke.js"></script>
+    <script data-cfasync="false" src="https://adsterra-xxx1.js"></script>
+  </div>
+</div>
+
+<div class="container">
+  <div class="layout">
+    <main class="card">
+      <h2>Calculate your bra size</h2>
+      <p class="sub">Enter snug underbust and full bust. We use the modern direct-fit method (band ≈ nearest even underbust) — a common starting point before trying brands on.</p>
+
+      <div class="sec-label">Units</div>
+      <div class="unit-row">
+        <button type="button" class="unit-btn active" data-unit="imp">Inches</button>
+        <button type="button" class="unit-btn" data-unit="met">Centimeters</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="imp-only">
+          <label for="underIn">Underbust (inches)</label>
+          <input class="input" type="number" id="underIn" value="32" min="24" max="55" step="0.25">
+        </div>
+        <div class="imp-only">
+          <label for="bustIn">Full bust (inches)</label>
+          <input class="input" type="number" id="bustIn" value="37" min="26" max="70" step="0.25">
+        </div>
+        <div class="met-only">
+          <label for="underCm">Underbust (cm)</label>
+          <input class="input" type="number" id="underCm" value="81" min="60" max="140" step="0.5">
+        </div>
+        <div class="met-only">
+          <label for="bustCm">Full bust (cm)</label>
+          <input class="input" type="number" id="bustCm" value="94" min="65" max="180" step="0.5">
+        </div>
+      </div>
+
+      <div class="sec-label">Preferred label system</div>
+      <div class="opt-row" id="systemRow">
+        <button type="button" class="opt-btn active" data-sys="US">US</button>
+        <button type="button" class="opt-btn" data-sys="UK">UK</button>
+        <button type="button" class="opt-btn" data-sys="EU">EU</button>
+        <button type="button" class="opt-btn" data-sys="AU">AU/NZ</button>
+      </div>
+
+      <div class="steps">
+        <div class="step"><b>1</b><span>Measure <strong>underbust</strong> snugly under the breasts, tape level, on an exhale.</span></div>
+        <div class="step"><b>2</b><span>Measure <strong>full bust</strong> loosely around the fullest point (often nipple line).</span></div>
+        <div class="step"><b>3</b><span>Calculate — then try sister sizes if the band feels too tight or loose.</span></div>
+      </div>
+
+      <p class="hint">Best measured braless or in a thin, non-padded bra. Brands vary — treat results as a starting size, not a guarantee. Cup letters diverge after D across US/UK/EU.</p>
+
+      <div class="btn-row">
+        <button type="button" class="btn-main" id="btnCalc">Calculate bra size</button>
+        <button type="button" class="btn-ghost" id="btnReset">Reset</button>
+      </div>
+
+      <div class="results" id="results"></div>
+
+      <div class="plan-preview" id="planPreview">
+        <h3>Your size preview</h3>
+        <p class="pv-sub">Enter measurements — you’ll get a full breakdown like this:</p>
+        <div class="preview-grid">
+          <div class="preview-cell"><div class="k">US size</div><div class="v">34C</div></div>
+          <div class="preview-cell"><div class="k">Sister</div><div class="v">32D · 36B</div></div>
+          <div class="preview-cell"><div class="k">EU</div><div class="v">75C</div></div>
+        </div>
+        <p class="pv-sub" style="margin:0;text-align:center">Includes conversions, cup difference &amp; fit checklist.</p>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <h3>Cup difference (inches)</h3>
+        <table class="ref-table">
+          <tr><td>1″</td><td>A</td></tr>
+          <tr><td>2″</td><td>B</td></tr>
+          <tr><td>3″</td><td>C</td></tr>
+          <tr><td>4″</td><td>D</td></tr>
+          <tr><td>5″</td><td>DD / E</td></tr>
+          <tr><td>6″</td><td>DDD / F</td></tr>
+        </table>
+      </div>
+      <div class="sidebar-card">
+        <h3>Fit checklist</h3>
+        <ul class="sidebar-list">
+          <li>· Band: most of the support</li>
+          <li>· Band parallel, not riding up</li>
+          <li>· Center gore flat on sternum</li>
+          <li>· No overflow / gaping cups</li>
+          <li>· Straps adjust, don’t dig</li>
+        </ul>
+      </div>
+      <div class="sidebar-card">
+        <h3>Sister size rule</h3>
+        <ul class="sidebar-list">
+          <li>· Band tight → +1 band, −1 cup</li>
+          <li>· Band loose → −1 band, +1 cup</li>
+          <li>· Same approximate cup volume</li>
+          <li>· Always try before buying</li>
+        </ul>
+      </div>
+      <div class="sidebar-card">
+        <h3>Quick example</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:10px">Underbust 32″ · bust 37″ → band 32 · diff 5″ → about 32DD (US).</p>
+        <button type="button" class="btn-ghost" style="width:100%" id="btnExample">Load example</button>
+      </div>
+      <div class="ad-sidebar">
+        <script>atOptions={'key':'5b2625d96c11d7b599cea160717bc0f6','format':'iframe','height':250,'width':300,'params':{}};</script>
+        <script src="https://www.highperformanceformat.com/5b2625d96c11d7b599cea160717bc0f6/invoke.js"></script>
+      </div>
+    </aside>
+  </div>
+
+  <section class="guide-grid">
+    <div class="guide-card">
+      <h2>How bra size is calculated</h2>
+      <p>Band size comes from your underbust (rounded to a standard even size in inches). Cup size comes from bust − band: roughly one cup letter per inch of difference (US/UK systems).</p>
+    </div>
+    <div class="guide-card">
+      <h2>Why brands disagree</h2>
+      <ul>
+        <li>Wire shape &amp; stretch differ</li>
+        <li>US vs UK cup letters after D</li>
+        <li>EU uses cm band numbers</li>
+        <li>“Vanity sizing” still happens</li>
+        <li>Try 2–3 sister sizes in-store</li>
+      </ul>
+    </div>
+    <div class="guide-card">
+      <h2>Measuring tips</h2>
+      <ul>
+        <li>Tape parallel to the floor</li>
+        <li>Underbust: snug on exhale</li>
+        <li>Bust: comfortable, not crushing</li>
+        <li>Lean slightly for soft tissue</li>
+        <li>Remeasure after weight change</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="ad-mid">
+    <script data-cfasync="false" src="https://adsterra-xxx2.js"></script>
+  </div>
+
+  <h2 class="sec-title">FAQ</h2>
+  <details>
+    <summary>How do I measure for a bra at home?</summary>
+    <p>Use a soft tape. Measure underbust snugly under the breasts (level, on exhale). Measure the fullest bust loosely. Keep the tape parallel to the floor. Braless or a thin non-padded bra gives cleaner numbers.</p>
+  </details>
+  <details>
+    <summary>What are sister sizes?</summary>
+    <p>Sister sizes share roughly the same cup volume with a different band. Example: 34C ≈ 32D ≈ 36B. If cups fit but the band is tight, go up a band and down a cup; if the band is loose, go down a band and up a cup.</p>
+  </details>
+  <details>
+    <summary>Why is US DD different from UK E?</summary>
+    <p>Band numbers are often the same in US/UK, but cup lettering diverges after D. US commonly uses DD, DDD/F… while UK uses DD, E, F, FF…. Always check which system a brand uses — especially when ordering internationally.</p>
+  </details>
+  <details>
+    <summary>Is the “+4 method” still used?</summary>
+    <p>Older US methods added 4–5″ to underbust before rounding. Many modern fitters and calculators use a direct underbust → even band approach (closer to ABTF-style starting points). This tool uses the direct method. Always confirm with a try-on.</p>
+  </details>
+  <details>
+    <summary>My calculated size feels wrong — why?</summary>
+    <p>Shape (projected vs shallow), tissue firmness, brand stretch, and incorrect measuring all matter. Calculators give a starting size. Use the fit checklist: band level, gore flat, cups filled without spill or gap.</p>
+  </details>
+  <details>
+    <summary>Can pregnancy or weight change my size?</summary>
+    <p>Yes. Ribcage and breast volume can change with pregnancy, breastfeeding, hormones and weight shifts. Remeasure every few months or after major body changes rather than sticking to an old tag size.</p>
+  </details>
+</div>
+
+<div class="container">
+  <div class="ad-bottom">
+    <script>atOptions={'key':'5a3667e1a909df26029e97d7d01cf2b5','format':'iframe','height':50,'width':320,'params':{}};</script>
+    <script src="https://www.highperformanceformat.com/5a3667e1a909df26029e97d7d01cf2b5/invoke.js"></script>
+    <script data-cfasync="false" src="https://adsterra-xxx3.js"></script>
+  </div>
+</div>
+
+<div class="container">
+  <div class="more-tools">
+    <h2>More tools on QuickCalc Hub</h2>
+    <div class="links"><a href="../ns-68/">BMI for Women</a><a href="../ns-36/">Ring Size Converter</a><a href="../ns-73/">Calories for Women</a><a href="../ns-72/">Pregnancy Due Date</a><a href="../">All tools</a></div>
+  </div>
+</div>
+<footer>
+  <div class="container">Bra Size Calculator — educational starting-size estimate. Brands vary; not a substitute for professional fitting.</div>
+</footer>
+
+<script>
+(function(){
+  var system='US';
+  // Cup ladders by difference index (0,1,2...)
+  var CUPS={
+    US:['AA','A','B','C','D','DD','DDD/F','G','H','I','J','K','L','M','N'],
+    UK:['AA','A','B','C','D','DD','E','F','FF','G','GG','H','HH','J','JJ'],
+    EU:['AA','A','B','C','D','E','F','G','H','I','J','K','L','M','N'],
+    AU:['AA','A','B','C','D','DD','E','F','FF','G','GG','H','HH','J','JJ']
+  };
+
+  function byId(id){return document.getElementById(id);}
+  function num(el){return parseFloat(el&&el.value);}
+
+  function getInches(){
+    if(document.body.classList.contains('unit-met')){
+      var u=num(byId('underCm')), b=num(byId('bustCm'));
+      return {under:u/2.54, bust:b/2.54, underDisp:u, bustDisp:b, unit:'cm'};
+    }
+    return {under:num(byId('underIn')), bust:num(byId('bustIn')), underDisp:num(byId('underIn')), bustDisp:num(byId('bustIn')), unit:'in'};
+  }
+
+  function nearestEven(x){
+    return Math.round(x/2)*2;
+  }
+
+  function clampBand(b){
+    return Math.max(28, Math.min(54, b));
+  }
+
+  function cupFromDiffIn(diffIn, sys){
+    var idx=Math.round(diffIn);
+    if(idx<0) idx=0;
+    var list=CUPS[sys]||CUPS.US;
+    if(idx>=list.length) return list[list.length-1]+'+';
+    return list[idx];
+  }
+
+  function euBandFromUnderCm(underCm){
+    // EN-style: round to nearest 5 cm band (60,65,70...)
+    return Math.max(60, Math.round(underCm/5)*5);
+  }
+
+  function auBandFromUs(usBand){
+    // Common mapping: US/UK 28→6, 30→8 ... (band-22)
+    return usBand-22;
+  }
+
+  function frBandFromEu(euBand){
+    // FR/BE/ES often EU + 15
+    return euBand+15;
+  }
+
+  function sister(band, cupIdx, dir){
+    // dir +1 => larger band, smaller cup; -1 => smaller band, larger cup
+    var b=band+2*dir;
+    var c=cupIdx-dir;
+    return {band:b, cupIdx:c};
+  }
+
+  function sizeLabel(band, cup, sys){
+    if(sys==='EU') return band+cup;
+    if(sys==='AU') return band+cup;
+    return band+cup;
+  }
+
+  function render(){
+    var m=getInches();
+    if(isNaN(m.under)||isNaN(m.bust)||m.under<=0||m.bust<=0){
+      alert('Enter valid underbust and bust measurements.');
+      return;
+    }
+    if(m.bust+0.2<m.under){
+      alert('Full bust should be larger than (or equal to) underbust. Check your numbers.');
+      return;
+    }
+
+    var underIn=m.under;
+    var bustIn=m.bust;
+    var bandUS=clampBand(nearestEven(underIn));
+    // If underbust is odd.5 etc., nearest even already handled
+    var diff=bustIn-bandUS;
+    var cupIdx=Math.max(0, Math.round(diff));
+
+    var cupUS=cupFromDiffIn(diff,'US');
+    var cupUK=cupFromDiffIn(diff,'UK');
+    var cupEU=cupFromDiffIn(diff,'EU');
+    var cupAU=cupFromDiffIn(diff,'AU');
+
+    var underCm=underIn*2.54;
+    var euBand=euBandFromUnderCm(underCm);
+    // EU cup from cm difference vs EU band
+    var euDiffCm=(bustIn*2.54)-euBand;
+    var euCupIdx=Math.max(0, Math.round((euDiffCm-10)/2)); // ~10-11cm AA, +2cm per cup
+    if(euDiffCm<10) euCupIdx=0;
+    var cupEU2=(CUPS.EU[Math.min(euCupIdx,CUPS.EU.length-1)]||'A');
+
+    var auBand=auBandFromUs(bandUS);
+    var frBand=frBandFromEu(euBand);
+
+    var primaryBand=bandUS;
+    var primaryCup=cupUS;
+    var primarySys=system;
+    if(system==='UK'){primaryCup=cupUK;}
+    if(system==='AU'){primaryBand=auBand; primaryCup=cupAU;}
+    if(system==='EU'){primaryBand=euBand; primaryCup=cupEU2;}
+
+    // Sister sizes based on US band + cup index
+    var sDown=sister(bandUS, cupIdx, -1); // tighter band
+    var sUp=sister(bandUS, cupIdx, 1);    // looser band
+    function sisterLabel(s, sys){
+      if(s.cupIdx<0||s.band<28||s.band>54) return null;
+      var cup=(CUPS[sys]||CUPS.US)[Math.min(s.cupIdx,(CUPS[sys]||CUPS.US).length-1)];
+      if(sys==='AU') return (s.band-22)+cup;
+      if(sys==='EU'){
+        var eb=euBandFromUnderCm(s.band*2.54);
+        return eb+cup;
+      }
+      return s.band+cup;
+    }
+    var sisSys=system==='EU'?'EU':(system==='AU'?'AU':(system==='UK'?'UK':'US'));
+    var sisLoose=sisterLabel(sUp, sisSys==='EU'?'US':sisSys); // compute from US then convert display
+    var sisTight=sisterLabel(sDown, sisSys==='EU'?'US':sisSys);
+    // Prefer displaying in selected system using US sister bands
+    function displaySister(s){
+      if(s.cupIdx<0||s.band<28||s.band>54) return '—';
+      if(system==='US') return s.band+CUPS.US[Math.min(s.cupIdx,CUPS.US.length-1)];
+      if(system==='UK') return s.band+CUPS.UK[Math.min(s.cupIdx,CUPS.UK.length-1)];
+      if(system==='AU') return (s.band-22)+CUPS.AU[Math.min(s.cupIdx,CUPS.AU.length-1)];
+      // EU approximate from US sister
+      var eb=euBandFromUnderCm(s.band*2.54);
+      return eb+CUPS.EU[Math.min(s.cupIdx,CUPS.EU.length-1)];
+    }
+
+    var html='';
+    html+='<div class="result-hero">';
+    html+='<div class="lbl">Suggested '+system+' size</div>';
+    html+='<div class="val">'+primaryBand+primaryCup+'</div>';
+    html+='<div class="sub">Starting size · try sister sizes for best fit</div>';
+    html+='</div>';
+
+    html+='<div class="result-grid">';
+    html+='<div class="result-cell"><div class="k">Band</div><div class="v">'+primaryBand+(system==='EU'||system==='AU'?'':' in')+'</div></div>';
+    html+='<div class="result-cell"><div class="k">Cup</div><div class="v">'+primaryCup+'</div></div>';
+    html+='<div class="result-cell"><div class="k">Bust − band</div><div class="v">'+diff.toFixed(1)+' in</div></div>';
+    html+='</div>';
+
+    html+='<div class="sec-label">Sister sizes (same cup volume)</div>';
+    html+='<div class="sister-row">';
+    html+='<div class="sister-pill"><small>Tighter band</small>'+displaySister(sDown)+'</div>';
+    html+='<div class="sister-pill" style="background:#fff;border-color:var(--primary)"><small>Your size</small>'+primaryBand+primaryCup+'</div>';
+    html+='<div class="sister-pill"><small>Looser band</small>'+displaySister(sUp)+'</div>';
+    html+='</div>';
+
+    html+='<div class="sec-label">International conversions</div>';
+    html+='<table class="compare-table"><thead><tr><th>System</th><th>Size</th></tr></thead><tbody>';
+    html+='<tr'+(system==='US'?' class="highlight"':'')+'><td>US / CA</td><td>'+bandUS+cupUS+'</td></tr>';
+    html+='<tr'+(system==='UK'?' class="highlight"':'')+'><td>UK</td><td>'+bandUS+cupUK+'</td></tr>';
+    html+='<tr'+(system==='EU'?' class="highlight"':'')+'><td>EU (EN-style)</td><td>'+euBand+cupEU2+'</td></tr>';
+    html+='<tr><td>FR / BE / ES</td><td>'+frBand+cupEU2+'</td></tr>';
+    html+='<tr'+(system==='AU'?' class="highlight"':'')+'><td>AU / NZ</td><td>'+auBand+cupAU+'</td></tr>';
+    html+='</tbody></table>';
+
+    html+='<table class="summary-table">';
+    html+='<tr><td>Underbust entered</td><td>'+(m.unit==='cm'?m.underDisp.toFixed(1)+' cm':m.underDisp.toFixed(2)+' in')+'</td></tr>';
+    html+='<tr><td>Bust entered</td><td>'+(m.unit==='cm'?m.bustDisp.toFixed(1)+' cm':m.bustDisp.toFixed(2)+' in')+'</td></tr>';
+    html+='<tr><td>Method</td><td>Direct even-band fit</td></tr>';
+    html+='</table>';
+
+    html+='<div class="tip-box"><strong>Fit tip:</strong> The band should stay level and do most of the supporting. If the band rides up, try a smaller band / sister size. If cups gap or spill, adjust cup before changing band drastically.</div>';
+    html+='<div class="note-box"><strong>Disclaimer:</strong> Starting-size estimate only. Wire shape, stretch and brand charts differ. Not a professional fitting. For pain, unexplained changes or post-surgery needs, see a specialist fitter or clinician.</div>';
+
+    byId('results').innerHTML=html;
+    byId('results').classList.add('show');
+    byId('planPreview').classList.add('hide');
+  }
+
+  function reset(){
+    document.body.classList.remove('unit-met');
+    document.body.classList.add('unit-imp');
+    document.querySelectorAll('.unit-btn').forEach(function(b){
+      b.classList.toggle('active',b.getAttribute('data-unit')==='imp');
+    });
+    byId('underIn').value='32';
+    byId('bustIn').value='37';
+    byId('underCm').value='81';
+    byId('bustCm').value='94';
+    system='US';
+    document.querySelectorAll('#systemRow .opt-btn').forEach(function(b){
+      b.classList.toggle('active',b.getAttribute('data-sys')==='US');
+    });
+    byId('results').classList.remove('show');
+    byId('results').innerHTML='';
+    byId('planPreview').classList.remove('hide');
+  }
+
+  function loadExample(){
+    reset();
+    byId('underIn').value='32';
+    byId('bustIn').value='37';
+    render();
+  }
+
+  document.querySelectorAll('.unit-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var u=btn.getAttribute('data-unit');
+      document.body.classList.toggle('unit-met',u==='met');
+      document.body.classList.toggle('unit-imp',u==='imp');
+      document.querySelectorAll('.unit-btn').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('#systemRow .opt-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      system=btn.getAttribute('data-sys');
+      document.querySelectorAll('#systemRow .opt-btn').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+    });
+  });
+
+  byId('btnCalc').addEventListener('click',render);
+  byId('btnReset').addEventListener('click',reset);
+  byId('btnExample').addEventListener('click',loadExample);
+})();
+</script>
+</body>
+</html>
